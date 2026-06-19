@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudTask - To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="bg-blobs">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+
+  <div class="container">
+
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">☁️</span>
+        <h1>Cloud<span>Task</span></h1>
+      </div>
+      <p class="subtitle">Your tasks, synced to the cloud</p>
+    </header>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-number" id="totalCount">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="pendingCount">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="doneCount">0</span>
+        <span class="stat-label">Done</span>
+      </div>
+    </div>
+
+    <form id="todoForm" class="input-row">
+      <input
+        type="text"
+        id="todoInput"
+        placeholder="What needs to be done?"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="add-btn">
+        <span class="plus-icon">+</span>
+        <span class="btn-text">Add</span>
+      </button>
+    </form>
+
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+      <button class="filter-btn" data-filter="done">Done</button>
+    </div>
+
+    <ul id="todoList" class="todo-list"></ul>
+
+    <p id="emptyState" class="empty-state">
+      <span class="empty-icon">📝</span>
+      No tasks yet. Add one above to get started!
+    </p>
+
+    <div class="footer-row">
+      <span id="syncStatus" class="sync-status">
+        <span class="sync-dot"></span>
+        Saved locally
+      </span>
+      <button id="clearDone" class="clear-btn">Clear completed</button>
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
